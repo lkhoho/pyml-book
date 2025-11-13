@@ -1,7 +1,8 @@
 import sys
-from distutils.version import LooseVersion
+from packaging.version import Version
 
-if LooseVersion(sys.version) < LooseVersion('3.8'):
+sys_ver = sys.version.split()[0]
+if Version(sys_ver) < Version('3.8'):
     print('[FAIL] We recommend Python 3.8 or newer but'
           ' found version %s' % (sys.version))
 else:
@@ -36,8 +37,8 @@ def check_packages(d):
     for (pkg_name, suggested_ver), actual_ver in zip(d.items(), versions):
         if actual_ver == 'N/A':
             continue
-        actual_ver, suggested_ver = LooseVersion(actual_ver), LooseVersion(suggested_ver)
-        if pkg_name == "matplotlib" and actual_ver >= LooseVersion("3.8"):
+        actual_ver, suggested_ver = Version(actual_ver), Version(suggested_ver)
+        if pkg_name == "matplotlib" and actual_ver >= Version("3.8"):
             print(f'[FAIL] {pkg_name} {actual_ver}, please upgrade to {suggested_ver} >= matplotlib <= 3.8')
         elif actual_ver < suggested_ver:
             print(f'[FAIL] {pkg_name} {actual_ver}, please upgrade to >= {suggested_ver}')
